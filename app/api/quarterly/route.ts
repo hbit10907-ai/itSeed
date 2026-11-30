@@ -20,7 +20,7 @@ export async function GET(request: Request) {
 export async function PUT(request: Request) {
   const userId = request.headers.get("oai-authenticated-user-id");
   if (!userId) return Response.json({ error: "請先登入。" }, { status: 401 });
-  if (!isAdmin(userId)) return Response.json({ error: "只有網站擁有者可以更新數據。" }, { status: 403 });
+  if (!isAdmin(userId, request.headers.get("oai-authenticated-user-email"))) return Response.json({ error: "只有網站擁有者可以更新數據。" }, { status: 403 });
   let body: { quarter?: unknown; metrics?: unknown };
   try { body = await request.json(); }
   catch { return Response.json({ error: "資料格式不正確。" }, { status: 400 }); }

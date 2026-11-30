@@ -9,5 +9,5 @@ export const dynamic = "force-dynamic";
 export default async function QuarterlyPage() {
   const user = await requireChatGPTUser("/quarterly");
   const initial = await loadQuarterMetrics(INITIAL_QUARTER);
-  return <QuarterlyDashboard initial={initial} canEdit={isAdmin(user.userId)} />;
+  return <QuarterlyDashboard initial={initial} canEdit={isAdmin(user.userId, user.email)} />;
 }

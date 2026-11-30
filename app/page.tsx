@@ -8,5 +8,5 @@ export const dynamic = "force-dynamic";
 export default async function Home() {
   const user = await requireChatGPTUser("/");
   const initial = await loadMetrics();
-  return <Dashboard initial={initial} canEdit={isAdmin(user.userId)} />;
+  return <Dashboard initial={initial} canEdit={isAdmin(user.userId, user.email)} />;
 }

@@ -7,7 +7,7 @@ export async function PUT(request: Request) {
   if (!userId) {
     return Response.json({ error: "請先登入後再更新數據。" }, { status: 401 });
   }
-  if (!isAdmin(userId)) {
+  if (!isAdmin(userId, request.headers.get("oai-authenticated-user-email"))) {
     return Response.json({ error: "只有網站擁有者可以更新數據。" }, { status: 403 });
   }
   let body: unknown;
