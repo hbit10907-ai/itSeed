@@ -3,9 +3,6 @@ import { validQuarter, validateQuarterMetrics } from "../../../lib/quarterly";
 import { loadQuarterMetrics, saveQuarterMetrics } from "../../../lib/server-quarterly";
 
 export async function GET(request: Request) {
-  if (!request.headers.get("oai-authenticated-user-id")) {
-    return Response.json({ error: "請先登入。" }, { status: 401 });
-  }
   const quarter = new URL(request.url).searchParams.get("quarter");
   if (!validQuarter(quarter)) {
     return Response.json({ error: "季度格式不正確。" }, { status: 400 });
