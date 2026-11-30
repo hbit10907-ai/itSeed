@@ -1,7 +1,7 @@
 "use client";
+/* eslint-disable @next/next/no-html-link-for-pages -- Sites authenticated routes need a full document navigation. */
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { BookOpenCheck, CalendarDays, ClipboardPenLine, LayoutDashboard, PencilLine } from "lucide-react";
 import { percentage } from "../../lib/metrics";
 import { INITIAL_QUARTER, quarterLabel, validateQuarterMetrics, type QuarterMetric } from "../../lib/quarterly";
@@ -129,7 +129,7 @@ export default function QuarterlyDashboard({ initial, canEdit }: Props) {
     <aside className="sidebar">
       <div className="brand"><span className="brand-mark"><BookOpenCheck size={24} /></span><span>資輔長培訓<br /><strong>Dashboard</strong></span></div>
       <nav aria-label="主選單" className="navigation">
-        <Link className="nav-item" href="/"><LayoutDashboard size={21} />總覽</Link>
+        <a className="nav-item" href="/"><LayoutDashboard size={21} />總覽</a>
         <button type="button" className={!editing ? "nav-item active" : "nav-item"} onClick={() => setEditing(false)} aria-current={!editing ? "page" : undefined}><CalendarDays size={21} />季度會議與授課</button>
         {canEdit && <button type="button" className={editing ? "nav-item active" : "nav-item"} onClick={() => { setEditing(true); setNotice(null); }} aria-current={editing ? "page" : undefined}><PencilLine size={21} />季度數據更新</button>}
       </nav>

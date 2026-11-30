@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
 import { BookOpenCheck, CalendarDays, LayoutDashboard, PencilLine, Store, UsersRound } from "lucide-react";
 import { percentage, validateMetrics, type RegionMetric } from "../lib/metrics";
 
@@ -114,7 +113,7 @@ export default function Dashboard({ initial, canEdit }: Props) {
         <div className="brand"><span className="brand-mark"><BookOpenCheck size={24} /></span><span>資輔長培訓<br /><strong>Dashboard</strong></span></div>
         <nav aria-label="主選單" className="navigation">
           <button type="button" className={mode === "overview" ? "nav-item active" : "nav-item"} onClick={() => choose("overview")} aria-current={mode === "overview" ? "page" : undefined}><LayoutDashboard size={21} />總覽</button>
-          <Link className="nav-item" href="/quarterly"><CalendarDays size={21} />季度會議與授課</Link>
+          <a className="nav-item" href="/quarterly"><CalendarDays size={21} />季度會議與授課</a>
           {canEdit && <button type="button" className={mode === "edit" ? "nav-item active" : "nav-item"} onClick={() => choose("edit")} aria-current={mode === "edit" ? "page" : undefined}><PencilLine size={21} />數據更新</button>}
         </nav>
         <div className="sidebar-foot">六大區營業店統計</div>
